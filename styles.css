@@ -133,7 +133,8 @@ body {
 
 .education h3,
 .job h3,
-.award h3 {
+.award h3,
+.awards-list h3 {
     margin: 0;
     color: var(--ink);
     font-size: 15px;
@@ -237,6 +238,48 @@ body {
     color: var(--muted);
 }
 
+/* Awards and recognition list */
+.awards-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.awards-list li {
+    margin-bottom: 14px;
+}
+
+.awards-list li:last-child {
+    margin-bottom: 0;
+}
+
+.awards-list h3 {
+    font-size: 13px;
+}
+
+.awards-list p {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.certificate-link {
+    margin-top: 16px !important;
+}
+
+.certificate-link a {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.certificate-link a:hover {
+    color: var(--navy);
+}
+
 @media (max-width: 700px) {
     body {
         padding: 14px 10px;
@@ -330,7 +373,8 @@ body {
     .job,
     .education,
     .section,
-    .award {
+    .award,
+    .awards-list li {
         break-inside: avoid;
     }
 
