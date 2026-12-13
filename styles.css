@@ -1,129 +1,283 @@
 :root {
-  --ink: #243047;
-  --muted: #64748b;
-  --accent: #2563eb;
-  --line: #e2e8f0;
-  --background: #f1f5f9;
-  --paper: #ffffff;
+    --navy: #16324f;
+    --blue: #285d7c;
+    --ink: #24313d;
+    --muted: #617180;
+    --line: #dce4e9;
+    --sidebar: #f3f6f8;
+    --paper: #ffffff;
+    --page: #e9eef2;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  padding: 32px 16px;
-  background: var(--background);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+    margin: 0;
+    padding: 36px 18px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
 .resume {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 48px;
-  background: var(--paper);
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+    width: min(100%, 1000px);
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow: 0 12px 36px rgba(22, 50, 79, 0.12);
 }
 
 .resume-header {
-  padding-bottom: 24px;
-  border-bottom: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    padding: 34px 42px;
+    color: #fff;
+    background: var(--navy);
+    border-bottom: 5px solid #77a7bd;
 }
 
-.resume-header h1 {
-  margin: 0;
-  font-size: 2.25rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.identity h1 {
+    margin: 0;
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.7px;
+}
+
+.headline {
+    margin: 9px 0 0;
+    color: #d4e3eb;
+    font-size: 15px;
+    letter-spacing: 0.2px;
 }
 
 .contact {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+    display: grid;
+    gap: 4px;
+    min-width: 245px;
+    font-size: 13px;
+    font-style: normal;
+    text-align: right;
 }
 
-.contact span {
-  padding: 0 4px;
+.contact a {
+    color: #fff;
+    text-decoration: none;
 }
 
-section {
-  margin-top: 28px;
+.contact a:hover {
+    text-decoration: underline;
 }
 
-section h2 {
-  margin: 0 0 14px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid var(--line);
-  color: var(--accent);
-  font-size: 1.05rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.resume-body {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
 }
 
-p {
-  margin: 0 0 12px;
+.sidebar {
+    padding: 30px 27px 38px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
 }
 
-.entry {
-  margin-bottom: 16px;
+.main-content {
+    min-width: 0;
+    padding: 30px 40px 38px;
 }
 
-.entry:last-child {
-  margin-bottom: 0;
+.section + .section {
+    margin-top: 27px;
 }
 
-.entry h3 {
-  margin: 0;
-  font-size: 1rem;
+.section h2 {
+    margin: 0 0 15px;
+    padding-bottom: 8px;
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
 }
 
-.entry-meta {
-  margin: 2px 0 5px;
-  color: var(--muted);
-  font-size: 0.9rem;
+.section p {
+    margin: 0;
 }
 
-ul {
-  margin: 8px 0 0;
-  padding-left: 20px;
-}
-
-li {
-  margin-bottom: 5px;
-}
-
-.placeholder {
-  color: var(--muted);
-  font-style: italic;
-}
-
-@media (max-width: 600px) {
-  body {
+.skill-list {
+    margin: 0;
     padding: 0;
-  }
+    list-style: none;
+}
 
-  .resume {
-    padding: 28px 22px;
-  }
+.skill-list li {
+    position: relative;
+    margin: 0 0 9px;
+    padding-left: 15px;
+    color: #344655;
+}
 
-  .resume-header h1 {
-    font-size: 1.8rem;
-  }
+.skill-list li::before {
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    content: "•";
+    font-weight: 700;
+}
+
+.education h3,
+.job h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.organization {
+    margin-top: 4px !important;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.organization span,
+.location {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.location {
+    margin-top: 1px !important;
+    font-size: 13px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.job {
+    margin-bottom: 21px;
+}
+
+.job:last-child {
+    margin-bottom: 0;
+}
+
+.job-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+}
+
+.job ul {
+    margin: 7px 0 0;
+    padding-left: 18px;
+}
+
+.job li {
+    margin: 3px 0;
+    padding-left: 2px;
+}
+
+.job li::marker {
+    color: var(--blue);
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    .resume-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        padding: 27px 24px;
+    }
+
+    .contact {
+        min-width: 0;
+        text-align: left;
+    }
+
+    .resume-body {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+        border-top: 1px solid var(--line);
+        border-right: 0;
+    }
+
+    .main-content {
+        padding: 25px 24px;
+    }
+
+    .sidebar {
+        padding: 25px 24px;
+    }
+}
+
+@media (max-width: 460px) {
+    .job-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .job-heading .date {
+        white-space: normal;
+    }
 }
 
 @media print {
-  body {
-    padding: 0;
-    background: #ffffff;
-  }
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
 
-  .resume {
-    max-width: none;
-    padding: 0;
-    box-shadow: none;
-  }
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    .resume {
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .resume-header {
+        padding: 24px 28px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .resume-body {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .job,
+    .education,
+    .section {
+        break-inside: avoid;
+    }
+
+    a {
+        color: inherit;
+    }
 }
