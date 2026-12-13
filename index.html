@@ -4,140 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Resume</title>
-  <style>
-    :root {
-      --ink: #243047;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --line: #e2e8f0;
-      --background: #f1f5f9;
-      --paper: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 32px 16px;
-      background: var(--background);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    .resume {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 48px;
-      background: var(--paper);
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
-    }
-
-    header {
-      padding-bottom: 24px;
-      border-bottom: 2px solid var(--accent);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 2.25rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .contact {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    section {
-      margin-top: 28px;
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--line);
-      color: var(--accent);
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    .entry {
-      margin-bottom: 16px;
-    }
-
-    .entry:last-child {
-      margin-bottom: 0;
-    }
-
-    .entry-title {
-      margin: 0;
-      font-weight: 700;
-    }
-
-    .entry-meta {
-      margin: 2px 0 5px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
-    }
-
-    li {
-      margin-bottom: 5px;
-    }
-
-    .placeholder {
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 0;
-      }
-
-      .resume {
-        padding: 28px 22px;
-      }
-
-      h1 {
-        font-size: 1.8rem;
-      }
-    }
-
-    @media print {
-      body {
-        padding: 0;
-        background: #fff;
-      }
-
-      .resume {
-        max-width: none;
-        padding: 0;
-        box-shadow: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="resume">
-    <header>
+    <header class="resume-header">
       <h1>Your Name</h1>
       <p class="contact">
-        City, Country &nbsp;|&nbsp; email@example.com &nbsp;|&nbsp; +1 234 567 890
+        City, Country <span>|</span> email@example.com <span>|</span> +1 234 567 890
       </p>
     </header>
 
@@ -151,7 +25,7 @@
     <section>
       <h2>Work Experience</h2>
       <div class="entry">
-        <p class="entry-title">Job Title — Company</p>
+        <h3>Job Title — Company</h3>
         <p class="entry-meta">Location | Month Year – Month Year</p>
         <ul>
           <li>Add a relevant responsibility or accomplishment.</li>
@@ -164,28 +38,32 @@
       <h2>Awards &amp; Recognition</h2>
 
       <div class="entry">
-        <p class="entry-title">Top Quality Analyst — October 2022</p>
-        <p class="entry-meta">Sitel Group | Baguio | Awarded December 9, 2022</p>
+        <h3>Top Quality Analyst — October 2022</h3>
+        <p class="entry-meta">
+          Sitel Group | Baguio | Awarded December 9, 2022
+        </p>
       </div>
 
       <div class="entry">
-        <p class="entry-title">Top QA — January 2022</p>
+        <h3>Top QA — January 2022</h3>
         <p class="entry-meta">Sitel Group | Baguio</p>
       </div>
 
       <div class="entry">
-        <p class="entry-title">Top Quality Analyst, Baguio — YTD 2022</p>
-        <p class="entry-meta">Sitel Group | Recognized December 14, 2022</p>
+        <h3>Top Quality Analyst, Baguio — YTD 2022</h3>
+        <p class="entry-meta">
+          Sitel Group | Recognized December 14, 2022
+        </p>
       </div>
 
       <div class="entry">
-        <p class="entry-title">Top Quality Analyst — Baguio, 1H 2022</p>
+        <h3>Top Quality Analyst — Baguio, 1H 2022</h3>
         <p class="entry-meta">Sitel Group | Awarded July 23, 2022</p>
-        <p>Recognized for successfully achieving the top quality analyst ranking.</p>
+        <p>Recognized for achieving the top quality analyst ranking.</p>
       </div>
 
       <div class="entry">
-        <p class="entry-title">Top QA YTD — 2022</p>
+        <h3>Top QA YTD — 2022</h3>
         <p class="entry-meta">Recognized December 7, 2022</p>
         <p>Recognized for dedication, passion, and hard work.</p>
       </div>
@@ -194,7 +72,7 @@
     <section>
       <h2>Education</h2>
       <div class="entry">
-        <p class="entry-title">Degree or Qualification</p>
+        <h3>Degree or Qualification</h3>
         <p class="entry-meta">School Name | Year</p>
       </div>
     </section>
