@@ -24,6 +24,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Resume page */
 .resume {
     width: min(100%, 1000px);
     margin: 0 auto;
@@ -133,8 +134,7 @@ body {
 
 .education h3,
 .job h3,
-.award h3,
-.awards-list h3 {
+.award h3 {
     margin: 0;
     color: var(--ink);
     font-size: 15px;
@@ -193,77 +193,7 @@ body {
     color: var(--blue);
 }
 
-/* Awards and plaque images */
-.awards .award {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    align-items: start;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.awards .award:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-
-.award img {
-    display: block;
-    width: 76px;
-    height: 76px;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    background: #fff;
-}
-
-.award h3 {
-    font-size: 13px;
-}
-
-.award .organization {
-    font-size: 12px;
-}
-
-.award .date,
-.award-note {
-    display: block;
-    margin-top: 3px !important;
-    font-size: 11px;
-    line-height: 1.4;
-}
-
-.award-note {
-    color: var(--muted);
-}
-
-/* Awards and recognition list */
-.awards-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.awards-list li {
-    margin-bottom: 14px;
-}
-
-.awards-list li:last-child {
-    margin-bottom: 0;
-}
-
-.awards-list h3 {
-    font-size: 13px;
-}
-
-.awards-list p {
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.45;
-}
-
+/* Resume awards link */
 .certificate-link {
     margin-top: 16px !important;
 }
@@ -280,6 +210,131 @@ body {
     color: var(--navy);
 }
 
+/* Awards and recognition gallery page */
+.awards-page {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    padding: 38px 42px;
+    background: var(--paper);
+    box-shadow: 0 12px 36px rgba(22, 50, 79, 0.12);
+}
+
+.awards-header {
+    margin-bottom: 32px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.awards-header h1 {
+    margin: 0;
+    color: var(--navy);
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.2;
+}
+
+.awards-intro {
+    max-width: 680px;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.award-card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    box-shadow: 0 6px 20px rgba(22, 50, 79, 0.08);
+}
+
+.award-card img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: var(--sidebar);
+}
+
+.award-info {
+    padding: 18px 20px 20px;
+}
+
+.award-year {
+    margin: 0 0 6px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.award-info h2 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 17px;
+    line-height: 1.35;
+}
+
+.award-info > p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.awards-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.awards-footer p {
+    margin: 0;
+}
+
+.awards-footer a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.awards-footer a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+/* Responsive layouts */
 @media (max-width: 700px) {
     body {
         padding: 14px 10px;
@@ -314,6 +369,10 @@ body {
     .sidebar {
         padding: 25px 24px;
     }
+
+    .awards-page {
+        padding: 28px 24px;
+    }
 }
 
 @media (max-width: 460px) {
@@ -327,17 +386,24 @@ body {
         white-space: normal;
     }
 
-    .awards .award {
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 10px;
+    .awards-page {
+        padding: 24px 18px;
     }
 
-    .award img {
-        width: 64px;
-        height: 64px;
+    .awards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .award-card img {
+        height: 220px;
+    }
+
+    .awards-footer {
+        flex-direction: column;
     }
 }
 
+/* Print styling for the resume */
 @media print {
     @page {
         size: A4;
@@ -373,12 +439,11 @@ body {
     .job,
     .education,
     .section,
-    .award,
-    .awards-list li {
+    .award-card {
         break-inside: avoid;
     }
 
-    .award img {
+    .award-card img {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
