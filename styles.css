@@ -4,7 +4,8 @@
     --ink: #24313d;
     --muted: #617180;
     --line: #dce4e9;
-    --paper: #fff;
+    --sidebar: #f3f6f8;
+    --paper: #ffffff;
     --page: #e9eef2;
 }
 
@@ -18,9 +19,200 @@ body {
     background: var(--page);
     color: var(--ink);
     font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
+/* Resume page */
+.resume {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow: 0 12px 36px rgba(22, 50, 79, 0.12);
+}
+
+.resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    padding: 34px 42px;
+    color: #fff;
+    background: var(--navy);
+    border-bottom: 5px solid #77a7bd;
+}
+
+.identity h1 {
+    margin: 0;
+    font-size: clamp(27px, 4vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.7px;
+}
+
+.headline {
+    margin: 9px 0 0;
+    color: #d4e3eb;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+}
+
+.contact {
+    display: grid;
+    gap: 4px;
+    min-width: 245px;
+    font-size: 13px;
+    font-style: normal;
+    text-align: right;
+}
+
+.contact a {
+    color: #fff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+.resume-body {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+}
+
+.sidebar {
+    padding: 30px 27px 38px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+}
+
+.main-content {
+    min-width: 0;
+    padding: 30px 40px 38px;
+}
+
+.section + .section {
+    margin-top: 27px;
+}
+
+.section h2 {
+    margin: 0 0 15px;
+    padding-bottom: 8px;
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.section p {
+    margin: 0;
+}
+
+.skill-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-list li {
+    position: relative;
+    margin: 0 0 9px;
+    padding-left: 15px;
+    color: #344655;
+}
+
+.skill-list li::before {
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    content: "•";
+    font-weight: 700;
+}
+
+.education h3,
+.job h3,
+.award h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.organization {
+    margin-top: 4px !important;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.organization span,
+.location {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.location {
+    margin-top: 1px !important;
+    font-size: 13px;
+}
+
+.date {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.job {
+    margin-bottom: 21px;
+}
+
+.job:last-child {
+    margin-bottom: 0;
+}
+
+.job-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+}
+
+.job ul {
+    margin: 7px 0 0;
+    padding-left: 18px;
+}
+
+.job li {
+    margin: 3px 0;
+    padding-left: 2px;
+}
+
+.job li::marker {
+    color: var(--blue);
+}
+
+/* Resume awards link */
+.certificate-link {
+    margin-top: 16px !important;
+}
+
+.certificate-link a {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+}
+
+.certificate-link a:hover {
+    color: var(--navy);
+}
+
+/* Awards and recognition gallery page */
 .awards-page {
     width: min(100%, 1100px);
     margin: 0 auto;
@@ -29,23 +221,22 @@ body {
     box-shadow: 0 12px 36px rgba(22, 50, 79, 0.12);
 }
 
+.awards-header {
+    max-width: 700px;
+    margin-bottom: 32px;
+}
+
 .back-link {
     display: inline-block;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     color: var(--blue);
     font-weight: 700;
     text-decoration: none;
 }
 
-.back-link:hover,
-.awards-footer a:hover {
+.back-link:hover {
     color: var(--navy);
     text-decoration: underline;
-}
-
-.awards-header {
-    max-width: 700px;
-    margin-bottom: 32px;
 }
 
 .eyebrow {
@@ -64,7 +255,9 @@ body {
     line-height: 1.2;
 }
 
+.awards-intro,
 .intro {
+    max-width: 680px;
     margin: 12px 0 0;
     color: var(--muted);
     font-size: 15px;
@@ -90,19 +283,22 @@ body {
     box-shadow: 0 10px 26px rgba(22, 50, 79, 0.14);
 }
 
+/* The image link lets visitors open the full-size image */
 .award-image {
     position: relative;
     display: block;
     height: 250px;
     overflow: hidden;
-    background: #f3f6f8;
+    background: var(--sidebar);
 }
 
-.award-image img {
+.award-image img,
+.award-card > img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    background: var(--sidebar);
     transition: transform 200ms ease;
 }
 
@@ -126,7 +322,7 @@ body {
     padding: 18px 20px 20px;
 }
 
-.award-type {
+.award-year {
     margin: 0 0 6px;
     color: var(--blue);
     font-size: 11px;
@@ -142,10 +338,11 @@ body {
     line-height: 1.35;
 }
 
-.award-detail {
+.award-info > p:last-child {
     margin: 0;
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.55;
 }
 
 .awards-footer {
@@ -169,13 +366,62 @@ body {
     text-decoration: none;
 }
 
-@media (max-width: 600px) {
+.awards-footer a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+/* Responsive layouts */
+@media (max-width: 700px) {
     body {
         padding: 14px 10px;
     }
 
+    .resume-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        padding: 27px 24px;
+    }
+
+    .contact {
+        min-width: 0;
+        text-align: left;
+    }
+
+    .resume-body {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+        padding: 25px 24px;
+        border-top: 1px solid var(--line);
+        border-right: 0;
+    }
+
+    .main-content {
+        padding: 25px 24px;
+    }
+
     .awards-page {
-        padding: 26px 20px;
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 460px) {
+    .job-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .job-heading .date {
+        white-space: normal;
+    }
+
+    .awards-page {
+        padding: 24px 18px;
     }
 
     .awards-grid {
@@ -186,7 +432,61 @@ body {
         height: 220px;
     }
 
+    .award-card > img {
+        height: 220px;
+    }
+
     .awards-footer {
         flex-direction: column;
+    }
+}
+
+/* Print styling for the resume */
+@media print {
+    @page {
+        size: A4;
+        margin: 10mm;
+    }
+
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    .resume {
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .resume-header {
+        padding: 24px 28px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .resume-body {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .job,
+    .education,
+    .section,
+    .award-card {
+        break-inside: avoid;
+    }
+
+    .award-card img {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    a {
+        color: inherit;
     }
 }
